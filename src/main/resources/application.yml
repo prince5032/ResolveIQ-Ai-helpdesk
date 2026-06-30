@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: "help-desk-backend"
+  datasource:
+    url: jdbc:mysql://localhost:3306/helpdeskDb?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 70258@Mysql
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434   # default Ollama port
+      chat:
+        options:
+          model: llama3.2:3b               # or mistral, phi3, etc.
+          temperature: 0.7               # optional
+
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+  profiles:
+    active: dev
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
+
+another:
+  student: true
